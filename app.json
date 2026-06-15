@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "voice-input-app",
+    "name": "語音輸入",
     "slug": "voice-input-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,21 +10,40 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#1a1a2e"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.voiceinput.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "此 App 需要麥克風權限來錄製語音並進行語音轉文字。",
+        "NSSpeechRecognitionUsageDescription": "此 App 需要語音辨識權限來將語音轉換為文字。"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#1a1a2e"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.voiceinput.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "允許此 App 存取麥克風以進行語音輸入。",
+          "speechRecognitionPermission": "允許此 App 使用語音辨識功能。"
+        }
+      ]
+    ]
   }
 }
